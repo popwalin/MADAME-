@@ -1,0 +1,271 @@
+/* ===== FONT ===== */
+@font-face {
+  font-family: 'Chula';
+  src: url('./CHULALONGKORNReg.otf') format('opentype');
+}
+
+* {
+  font-family: 'Chula', -apple-system, sans-serif;
+  box-sizing: border-box;
+}
+
+/* ===== LAYOUT ===== */
+body {
+  background: #111;
+  color: white;
+  margin: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.app {
+  width: 414px;
+  min-height: 100vh;
+  padding-bottom: 20px;
+}
+
+/* ===== CONTAINER ===== */
+.container {
+  padding: 16px;
+}
+
+/* ===== INPUT ===== */
+input {
+  width: 100%; /* 🔥 แก้จาก 80% */
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  margin-bottom: 10px;
+  font-size: 16px;
+  background: #1c1c1c;
+  color: white;
+}
+
+input::placeholder {
+  color: #888;
+}
+
+/* ===== BUTTON ===== */
+button {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  margin-top: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  transition: 0.15s;
+}
+
+button:active {
+  transform: scale(0.96);
+}
+
+.add { background: #d10000; color: white; }
+.remove { background: #333; color: white; }
+.reset { background: transparent; color: white; border: 1px solid #555; }
+.save { background: white; color: black; }
+
+/* ===== CARD ===== */
+.card {
+  background: linear-gradient(145deg, #1c1c1c, #222);
+  padding: 16px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+
+  /* แก้ไขตรงนี้ */
+  display: flex;
+  flex-direction: column; /* ทำให้ stack แนวตั้ง */
+  position: relative;     /* สำคัญ! ป้องกันปุ่มลบลอยออกนอก card */
+  /* ลบ justify-content และ align-items เดิม */
+  transition: 0.2s;
+}
+
+.card:active {
+  transform: scale(0.97);
+}
+
+.card-top {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-bottom: 12px; /* ลดจาก 10px */
+}
+
+.customer-name {
+  font-size: 26px;
+  font-weight: bold;
+  margin-bottom: 2px; /* เพิ่มสมดุลกับจุดแต้ม */
+  letter-spacing: 1.5px;
+  word-break: break-word;
+  text-align: center;
+}
+
+/* ปุ่ม delete หน้า list */
+.delete {
+  position: absolute;
+  right: 12px;
+  top: 20px;
+
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: none;
+  background: #ff3b30;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.delete .x {
+  display: block;
+  font-size: 30px;
+  line-height: 1;
+}
+
+/* ===== POINT ===== */
+.points {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  margin: 16px 0;  /* เพิ่มความสมดุลด้านบน-ล่าง */
+  justify-items: center; /* ทำให้จุดอยู่ตรงกลาง */
+}
+
+.point {
+  width: 36px;   /* กำหนดขนาดคงที่ */
+  height: 36px;
+  border-radius: 50%;
+  background: #ddd;
+  transition: 0.2s;
+}
+
+.point.active {
+  background: #d10000;
+}
+
+/* ===== PREVIEW ===== */
+.preview {
+  background: linear-gradient(145deg, #ffffff, #f3f3f3);
+  color: black;
+  padding: 26px 20px;
+  border-radius: 22px;
+  text-align: center;
+
+  overflow: hidden; /* ⭐ สำคัญมาก */
+}
+
+/* ===== SUCCESS ===== */
+.success {
+  margin-top: 10px;
+  color: #000000;
+  font-weight: bold;
+  font-size: 14px;
+}
+
+.preview-logo {
+  width: 150px;
+  margin-bottom: 10px;
+  border-radius: 90px;
+  padding: 2px;
+}
+
+/* ===== ACTION ROW ===== */
+.action-row {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;       /* เว้นระยะจากจุดแต้ม */
+}
+
+.action-row button {
+  flex: 1;
+}
+
+/* ===== SAVE & BACK BUTTON ===== */
+.save,
+.save + button {
+  width: 100%;
+  margin-top: 8px;       /* เว้นระยะระหว่างปุ่ม */
+  padding: 14px;
+  border-radius: 14px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* ===== HOME ===== */
+.home {
+  padding: 10px 4px;
+}
+
+/* ===== BRAND ===== */
+.brand {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.brand-logo {
+  width: 70px;
+  border-radius: 16px;
+  background: white;
+  padding: 6px;
+  margin-bottom: 10px;
+}
+
+.brand-title {
+  font-size: 22px;
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.brand-sub {
+  font-size: 14px;
+  color: #aaa;
+}
+
+/* ===== ADD BOX ===== */
+.add-box {
+  margin-bottom: 16px;
+}
+
+.add.big {
+  font-size: 18px;
+  padding: 16px;
+  margin-bottom: 10px;
+}
+
+/* ===== SEARCH ===== */
+.search-box {
+  margin-bottom: 16px;
+}
+
+/* ===== LIST ===== */
+.list {
+  margin-top: 10px;
+}
+/* เฉพาะหน้าบัตรลูกค้า */
+.card-detail {
+  display: flex;
+  flex-direction: column;
+}
+
+/* spacing preview กับปุ่ม */
+.card-detail .preview {
+  margin-bottom: 16px;
+}
+
+/* action row และปุ่ม save/back */
+.card-detail .action-row {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.card-detail .save,
+.card-detail .save + button {
+  width: 100%;
+  margin-bottom: 8px;
+}
+
+
